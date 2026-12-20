@@ -1,0 +1,15 @@
+SMART DINE DEPLOY CHECKLIST
+[ ] GitHub repository created
+[ ] Project files uploaded to repository root
+[ ] vercel.json visible in repository root
+[ ] Vercel imported from GitHub
+[ ] Framework preset = Other; no build command
+[ ] Vercel deployment successful
+[ ] /admin /kitchen /staff /customer routes tested
+[ ] New Vercel domain added to Supabase Auth URL Configuration
+[ ] Customer login tested
+[ ] QR scan and table number tested
+[ ] Order appears in Kitchen
+[ ] Waiter and bill/payment flow tested
+[ ] Mobile, tablet, desktop layout tested
+[ ] Cloudflare DNS configured only if custom domain is used

@@ -1,0 +1,65 @@
+name,category_name,sample_photo_file
+Egg Bhujia,Eggs,eggs.jpg
+Egg Roll,Eggs,eggs.jpg
+Masala Omlet,Eggs,eggs.jpg
+Plane Omlet,Eggs,eggs.jpg
+Chocolate Shake,Milk Shake,milk-shake.jpg
+Ice Cream,Milk Shake,milk-shake.jpg
+Oreo Shake,Milk Shake,milk-shake.jpg
+Strawberry Shake,Milk Shake,milk-shake.jpg
+Vanilla Shake,Milk Shake,milk-shake.jpg
+Mix Pasta,Pasta,pasta.jpg
+Pesto Pasta,Pasta,pasta.jpg
+Red Sauce Pasta,Pasta,pasta.jpg
+White Sauce Pasta,Pasta,pasta.jpg
+Cheese Pizza,Pizza,pizza.jpg
+Chilly Pizza,Pizza,pizza.jpg
+Mushroom Pizza,Pizza,pizza.jpg
+Onion Pizza,Pizza,pizza.jpg
+Tomato Pizza,Pizza,pizza.jpg
+Veg Pizza,Pizza,pizza.jpg
+Aaloo Raita,Raita,raita.jpg
+Bundi Raita,Raita,raita.jpg
+Cucumber Raita,Raita,raita.jpg
+Mix Raita,Raita,raita.jpg
+Pineapple Raita,Raita,raita.jpg
+Plane Curd,Raita,raita.jpg
+Chicken Sandwich,Sandwich,sandwich.jpg
+Club Sandwich,Sandwich,sandwich.jpg
+Egg Sandwich,Sandwich,sandwich.jpg
+Paneer Sandwich,Sandwich,sandwich.jpg
+Veg Sandwich,Sandwich,sandwich.jpg
+Chicken Hot And Sour Soup,Soup,soup.jpg
+Chicken Monchow,Soup,soup.jpg
+Chicken Soup,Soup,soup.jpg
+Chicken Sweet Corn,Soup,soup.jpg
+Cream Of Tomato Soup,Soup,soup.jpg
+Hot And Sour Soup,Soup,soup.jpg
+Veg Manchow,Soup,soup.jpg
+Dahi Vada,South Indian,south-indian.jpg
+Idly (02 Pcs),South Indian,south-indian.jpg
+Masala Dosa,South Indian,south-indian.jpg
+Masala Uttapam,South Indian,south-indian.jpg
+Mushroom Uttapam,South Indian,south-indian.jpg
+Onion Dosa,South Indian,south-indian.jpg
+Onion Uttapam,South Indian,south-indian.jpg
+Paneer Dosa,South Indian,south-indian.jpg
+Paneer Uttapam,South Indian,south-indian.jpg
+Plane Dosa,South Indian,south-indian.jpg
+Plane Uttapam,South Indian,south-indian.jpg
+Rava Dosa,South Indian,south-indian.jpg
+Rava Masala Dosa,South Indian,south-indian.jpg
+Sagar Special Dosa,South Indian,south-indian.jpg
+Sambar Vada,South Indian,south-indian.jpg
+Afgani Chicken,Tandoori Non-Veg,tandoori-non-veg.jpg
+Chicken Malai Tikka,Tandoori Non-Veg,tandoori-non-veg.jpg
+Chicken Seekha Kabab (8 pcs),Tandoori Non-Veg,tandoori-non-veg.jpg
+Chicken Tikka (8 pcs),Tandoori Non-Veg,tandoori-non-veg.jpg
+Murg Lahsuni Tikka,Tandoori Non-Veg,tandoori-non-veg.jpg
+Mutton Seekhab,Tandoori Non-Veg,tandoori-non-veg.jpg
+Tandoori Chicken,Tandoori Non-Veg,tandoori-non-veg.jpg
+Mushroom Tikka,Tandoori Veg,tandoori-veg.jpg
+Paneer Hariyali Tikka,Tandoori Veg,tandoori-veg.jpg
+Paneer Malai Tikka,Tandoori Veg,tandoori-veg.jpg
+Paneer Tikka,Tandoori Veg,tandoori-veg.jpg
+Veg Seekha Kabab,Tandoori Veg,tandoori-veg.jpg

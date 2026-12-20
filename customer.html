@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart Dine | Customer Account</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--navy:#101a32;--gold:#e7ad35;--ink:#202535;--muted:#707789;--line:#ece7dc;--green:#16794b}*{box-sizing:border-box}body{margin:0;background:#f7f5f0;color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif}header{background:linear-gradient(120deg,#101a32,#24385e);color:#fff;padding:20px 16px}.wrap{max-width:1120px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font:700 28px Georgia;color:#f6c85d}.sub{font-size:11px;letter-spacing:2px;color:#f6e6bc}.table{background:#fff;color:#18213a;border-radius:999px;padding:9px 13px;font-weight:800}main{max-width:1120px;margin:20px auto;padding:0 14px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{width:100%;padding:12px;border:1px solid #ddd8cc;border-radius:10px;margin:6px 0 12px;font:inherit}.btn{border:0;border-radius:10px;padding:12px 15px;background:var(--navy);color:#fff;font-weight:800;cursor:pointer}.btn.gold{background:var(--gold);color:#211a0b}.btn.light{background:#f1eee7;color:#29324a}.btn:disabled{opacity:.5}.muted,small{color:var(--muted);font-size:13px}.notice{padding:12px;border-radius:11px;background:#eaf7ef;color:#17633f;margin:10px 0}.error{background:#fff0ef;color:#9b2c25}.hide{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px}.tabs button.active{background:var(--navy);color:#fff}.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item,.order{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff}.item{display:flex;justify-content:space-between;gap:10px;align-items:center}.price{font-weight:800;color:#9b6411}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cart-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.qty-btn{border:1px solid #ddd8cc;background:#f7f5f0;color:#202535;border-radius:8px;padding:6px 10px;font-weight:800;cursor:pointer}
+.remove-btn{border:0;background:#fff0ef;color:#9b2c25;border-radius:8px;padding:7px 10px;font-weight:800;cursor:pointer}
+.order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn.danger{background:#fff0ef;color:#9b2c25;border:1px solid #f2c5c2}.pill{display:inline-block;padding:5px 9px;border-radius:999px;background:#fff2cf;color:#76500c;font-size:12px;font-weight:800}.bill{text-align:center}.qr{display:flex;justify-content:center;margin:14px auto}.profile-btn{width:42px;height:42px;border:0;border-radius:50%;background:#f1eee7;color:#18213a;font-size:20px;cursor:pointer}.profile-modal{position:fixed;inset:0;background:#101a3288;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}.profile-box{width:min(520px,100%);background:#fff;border-radius:18px;padding:20px;box-shadow:0 18px 60px #0003}.profile-row{padding:12px 0;border-bottom:1px solid var(--line)}.profile-row:last-child{border-bottom:0}.profile-label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.profile-value{font-weight:700;overflow-wrap:anywhere}.profile-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#f7f5f0;border-radius:12px;padding:12px}.stat b{display:block;font-size:21px}@media(max-width:700px){.grid,.menu{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}main{padding:0 10px}}
+
+/* SMART DINE premium visual layer */
+:root{--sd-shadow:0 14px 40px rgba(16,26,50,.08);--sd-shadow-hover:0 20px 48px rgba(16,26,50,.14)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(circle at 8% 0%,rgba(231,173,53,.08),transparent 26%),linear-gradient(180deg,#f8f9fc 0%,#f2f4f8 100%);letter-spacing:.005em}
+header{position:relative;overflow:hidden;background:linear-gradient(115deg,#0b1429 0%,#17294c 55%,#263e69 100%);box-shadow:0 10px 34px rgba(9,18,38,.18)}
+header:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(246,200,93,.14);border-radius:50%;right:-120px;top:-220px;box-shadow:0 0 0 35px rgba(246,200,93,.035),0 0 0 75px rgba(246,200,93,.025);pointer-events:none}
+.brand{letter-spacing:.02em;text-shadow:0 2px 16px rgba(246,200,93,.15)}
+main{animation:sd-rise .65s cubic-bezier(.2,.75,.25,1) both}
+.card,.panel,.stat,.order,.item,.profile-box{border-radius:18px!important;box-shadow:var(--sd-shadow);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card:hover,.panel:hover,.stat:hover,.order:hover{box-shadow:var(--sd-shadow-hover);border-color:rgba(231,173,53,.34)}
+.btn,button,.tab,.tabs button{transition:transform .16s ease,box-shadow .2s ease,background .2s ease,filter .2s ease}
+.btn:hover,button:hover{transform:translateY(-1px);filter:brightness(1.025);box-shadow:0 7px 18px rgba(16,26,50,.12)}
+.btn:active,button:active{transform:translateY(0) scale(.985)}
+.btn.gold,.btn.gold:hover{background:linear-gradient(135deg,#f2c65f,#dfa126);box-shadow:0 7px 18px rgba(223,161,38,.18)}
+.field:focus,input:focus,select:focus,textarea:focus{outline:none;border-color:#d8a12f!important;box-shadow:0 0 0 4px rgba(231,173,53,.15)}
+.tabs button.active,.tab.active{box-shadow:0 7px 18px rgba(16,26,50,.18)}
+.pill,.status,.tag{letter-spacing:.03em}
+.tablewrap{border-radius:14px}
+table tr{transition:background .16s ease}table tbody tr:hover{background:#fffaf0}
+.empty{border:1px dashed #d8deea;border-radius:16px;background:rgba(255,255,255,.65)}
+.notice{border-radius:13px}
+@keyframes sd-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sd-glow{0%,100%{box-shadow:0 0 0 rgba(231,173,53,0)}50%{box-shadow:0 0 22px rgba(231,173,53,.16)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:700px){header{padding:16px 14px}main{margin:14px auto}.card,.panel{padding:14px!important}.brand{font-size:21px}}
+
+
+/* SMART DINE RESPONSIVE LAYER — mobile-first across phone, tablet and desktop */
+html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+img,svg,canvas,video{max-width:100%;height:auto}
+button,input,select,textarea{max-width:100%;font:inherit}
+button,.btn,.tab{min-height:42px;touch-action:manipulation}
+input,select,textarea{font-size:16px}
+.wrap,main,header,.panel,.card,.item,.order,.toolbar,.top{min-width:0;max-width:100%}
+.grid,.menu,.orders,.stats{min-width:0}
+.grid>* ,.menu>* ,.orders>* ,.stats>*{min-width:0}
+.tablewrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{min-width:560px}
+pre,code{max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.row,.head,.orderhead,.top{flex-wrap:wrap}
+.field{min-width:0}
+@media(max-width:760px){
+  body{font-size:15px}
+  header{padding:14px 12px!important}
+  main{width:100%;margin:14px auto!important;padding-left:12px!important;padding-right:12px!important}
+  .wrap{width:100%;padding-left:0;padding-right:0}
+  .top{align-items:flex-start;gap:9px}
+  .who{overflow-wrap:anywhere}
+  .brand{font-size:clamp(19px,5vw,23px)!important;line-height:1.2}
+  .sub{font-size:10px;letter-spacing:1.2px}
+  .panel,.card,.order,.item{padding:13px!important;border-radius:15px!important}
+  .toolbar{align-items:stretch;gap:10px}
+  .toolbar>*{max-width:100%}
+  .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .tabs button,.tab{flex:0 0 auto;white-space:nowrap}
+  .actions{display:flex;flex-wrap:wrap;gap:8px}
+  .actions button,.actions .btn{flex:1 1 135px}
+  .btn{padding:11px 12px;white-space:normal;overflow-wrap:anywhere}
+  .field{padding:12px;margin-bottom:12px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+  .stat{padding:11px!important}
+  .stat b{font-size:clamp(18px,5vw,23px)}
+  .grid,.menu,.orders{grid-template-columns:1fr!important}
+  .hero{grid-template-columns:1fr!important;min-height:auto!important}
+  .hero h2{font-size:clamp(30px,9vw,44px)!important}
+  .login-wrap{width:100%;max-width:440px}
+  .profile-box{width:100%;max-height:90dvh;overflow-y:auto}
+}
+@media(min-width:761px) and (max-width:1100px){
+  main{padding-left:18px;padding-right:18px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid,.menu,.orders{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){
+  main{padding-left:9px!important;padding-right:9px!important}
+  .panel,.card,.order,.item{padding:11px!important}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .highlights span{font-size:12px;padding:8px 10px}
+}
+@media(hover:none){.card:hover,.panel:hover,.stat:hover,.order:hover{transform:none}}
+
+</style></head><body>
+<header><div class="wrap top"><div><div class="brand">Sagar</div><div class="sub">FAMILY RESTAURANT · SMART DINE</div></div><div class="table" id="tableBadge">TABLE --</div></div></header>
+<main><div id="message" class="notice">Connect to Smart Dine…</div>
+<section id="auth" class="card"><h2 id="authTitle">Customer Login</h2><p class="muted">Create an account using your name, mobile number and password. No OTP or SMS required.</p><div id="registerFields" class="hide"><label>Full name</label><input id="fullName" class="field" placeholder="Your full name"></div><label>Mobile number</label><input id="phone" class="field" inputmode="numeric" maxlength="10" placeholder="10-digit Indian mobile number"><label>Password</label><input id="password" type="password" class="field" placeholder="At least 6 characters"><button id="authAction" class="btn">Login</button> <button id="toggleAuth" class="btn light">Create account</button></section>
+<section id="app" class="hide"><div class="card"><div class="row"><div><h2 id="welcome">Welcome</h2><div class="muted">Your Smart Dine account</div></div><div style="display:flex;gap:8px;align-items:center"><button id="profileBtn" class="profile-btn" title="My Profile" aria-label="My Profile">👤</button><button id="logout" class="btn light">Logout</button></div></div><div class="stats"><div class="stat"><b id="visits">0</b><small>Visits</small></div><div class="stat"><b id="ordersCount">0</b><small>Orders</small></div><div class="stat"><b id="spent">₹0</b><small>Paid total</small></div><div class="stat"><b id="due">₹0</b><small>Pending</small></div></div></div>
+<div class="card"><h2>Order food · Table <span id="tableText"></span></h2><div class="tabs" id="categories"></div><div class="menu" id="menu"></div><hr><div id="cart"></div><div class="muted" style="margin:8px 0">गलती से कोई आइटम जुड़ जाए तो − से मात्रा घटाएँ या Remove दबाएँ।</div><div class="row"><b>Total</b><b id="cartTotal">₹0</b></div><button id="place" class="btn" disabled>Place order</button></div>
+<div class="card"><h2>My Orders & Bills</h2><div id="history" class="muted">Loading orders…</div></div>
+<div class="card"><h2>Table Service</h2><button id="waiter" class="btn light">Call waiter</button><span id="waiterMsg" class="muted"></span></div></section><div id="profileModal" class="profile-modal hide" role="dialog" aria-modal="true" aria-labelledby="profileTitle"><div class="profile-box"><div class="row"><h2 id="profileTitle">My Profile</h2><button id="closeProfile" class="btn light">Close</button></div><div class="profile-row"><span class="profile-label">Customer Name</span><div class="profile-value" id="profileName">—</div></div><div class="profile-row"><span class="profile-label">Mobile Number</span><div class="profile-value" id="profilePhone">—</div></div><div class="profile-row"><span class="profile-label">Customer ID</span><div class="profile-value" id="profileCustomerId">—</div></div><div class="profile-row"><span class="profile-label">User ID (Authentication)</span><div class="profile-value" id="profileUserId">—</div></div><div class="profile-actions"><button id="copyUserId" class="btn light">Copy User ID</button></div></div></div></main>
+<script>
+const SUPABASE_URL='https://zcsttqsbafvvjxezeylv.supabase.co';const SUPABASE_KEY='sb_publishable_uNU_AD2K2cZ8KcE7pd7WoQ_NHim1JlZ';const SLUG='sagar-family-restaurant';const UPI='8936867620kamil@ybl';const PAYEE='Kamil';
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const params=new URLSearchParams(location.search);const tableNumber=(params.get('table')||'01').padStart(2,'0');document.getElementById('tableBadge').textContent='TABLE '+tableNumber;document.getElementById('tableText').textContent=tableNumber;
+let registering=false,profile=null,currentAuthUser=null,restaurant=null,table=null,categories=[],items=[],cart={},activeCat='All',latestOrderId=null,placingOrder=false;
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function msg(t,bad=false){const e=document.getElementById('message');e.textContent=t;e.className='notice'+(bad?' error':'');}
+function normalizedPhone(){let p=document.getElementById('phone').value.replace(/\D/g,'');if(p.length===10)return p;if(p.length===12&&p.startsWith('91'))return p.slice(2);return ''; }
+function loginAlias(phone){return phone+'@customer.smartdine.local';}
+function toggleMode(){registering=!registering;document.getElementById('registerFields').classList.toggle('hide',!registering);document.getElementById('authTitle').textContent=registering?'Create Customer Account':'Customer Login';document.getElementById('authAction').textContent=registering?'Create account':'Login';document.getElementById('toggleAuth').textContent=registering?'Already have an account? Login':'Create account';}
+document.getElementById('toggleAuth').onclick=toggleMode;
+document.getElementById('authAction').onclick=async()=>{const phone=normalizedPhone(),password=document.getElementById('password').value.trim(),name=document.getElementById('fullName').value.trim();if(!phone){msg('Enter a valid 10-digit Indian mobile number.',true);return}if(password.length<6){msg('Password must be at least 6 characters.',true);return}try{let result;if(registering){if(!name){msg('Enter your full name.',true);return}result=await client.auth.signUp({email:loginAlias(phone),password,options:{data:{full_name:name,phone,account_type:'customer'}}});}else{result=await client.auth.signInWithPassword({email:loginAlias(phone),password});}if(result.error)throw result.error;if(!result.data.session){msg('Account created but no session returned. In Supabase Authentication → Settings, turn OFF email confirmations for this demo, then login.',true);return}await startApp();}catch(e){msg(e.message||'Login failed',true)}};
+document.getElementById('profileBtn').onclick=()=>{if(!profile||!currentAuthUser)return;document.getElementById('profileName').textContent=profile.full_name||'—';document.getElementById('profilePhone').textContent=profile.phone||'—';document.getElementById('profileCustomerId').textContent=profile.customer_code||'—';document.getElementById('profileUserId').textContent=currentAuthUser.id||'—';document.getElementById('profileModal').classList.remove('hide');};
+document.getElementById('closeProfile').onclick=()=>document.getElementById('profileModal').classList.add('hide');
+document.getElementById('profileModal').onclick=e=>{if(e.target.id==='profileModal')e.currentTarget.classList.add('hide')};
+document.getElementById('copyUserId').onclick=async()=>{if(currentAuthUser?.id){await navigator.clipboard.writeText(currentAuthUser.id);msg('User ID copied.');}};
+document.getElementById('logout').onclick=async()=>{await client.auth.signOut();location.replace('./index.html');};
+async function boot(){try{const r=await client.from('restaurants').select('id,name,address').eq('slug',SLUG).single();if(r.error)throw r.error;restaurant=r.data;const t=await client.from('dining_tables').select('id,table_number').eq('restaurant_id',restaurant.id).eq('table_number',tableNumber).eq('is_active',true).single();if(t.error)throw t.error;table=t.data;const s=await client.from('menu_categories').select('id,name,sort_order').eq('restaurant_id',restaurant.id).eq('is_active',true).order('sort_order');if(s.error)throw s.error;categories=s.data||[];const m=await client.from('menu_items').select('id,name,price,emoji,category_id,sort_order,image_url').eq('restaurant_id',restaurant.id).eq('is_available',true).not('price','is',null).order('sort_order');if(m.error)throw m.error;items=m.data||[];msg('Connected to '+restaurant.name+' · '+restaurant.address+' · Login uses mobile number + password (no OTP).');const {data}=await client.auth.getSession();if(data.session)await startApp();}catch(e){msg('Setup error: '+(e.message||e),true)}}
+async function startApp(){const {data:{user}}=await client.auth.getUser();if(!user)throw new Error('Please login');currentAuthUser=user;let p=await client.from('customer_profiles').select('*').eq('auth_user_id',user.id).single();if(p.error)throw new Error('Customer profile not found. Run the updated Customer Accounts SQL, then sign out and create/login again. '+p.error.message);profile=p.data;document.getElementById('auth').classList.add('hide');document.getElementById('app').classList.remove('hide');document.getElementById('welcome').textContent='Welcome, '+profile.full_name;renderMenu();await loadHistory();subscribeOrders();}
+function renderMenu(){document.getElementById('categories').innerHTML=[{id:'All',name:'All'},...categories].map(c=>`<button class="${activeCat===c.id?'active':''}" data-cat="${esc(c.id)}">${esc(c.name)}</button>`).join('');document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderMenu()});const shown=items.filter(i=>activeCat==='All'||i.category_id===activeCat);document.getElementById('menu').innerHTML=shown.map(i=>`<div class="item" style="align-items:center"><img src="${esc(i.image_url||'https://placehold.co/160x120?text=Food')}" alt="${esc(i.name)}" style="width:92px;height:78px;object-fit:cover;border-radius:12px;background:#eee" onerror="this.src='https://placehold.co/160x120?text=Food'"><div style="flex:1"><b>${esc(i.name)}</b><div class="price">${money(i.price)}</div></div><button class="btn gold" data-add="${i.id}">Add +</button></div>`).join('');document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;renderCart()});renderCart();}
+function renderCart(){
+ let entries=Object.entries(cart).filter(([,q])=>q>0);
+ let total=entries.reduce((sum,[id,q])=>sum+Number(items.find(x=>x.id===id)?.price||0)*q,0);
+ document.getElementById('cart').innerHTML=entries.length?entries.map(([id,q])=>{
+   const item=items.find(x=>x.id===id);
+   if(!item)return '';
+   return `<div class="line"><div><b>${esc(item.name)}</b><div class="muted">${money(item.price)} each · ${money(Number(item.price)*q)}</div></div><div class="cart-actions"><button class="qty-btn" data-minus="${id}" aria-label="Decrease quantity">−</button><b>${q}</b><button class="qty-btn" data-plus="${id}" aria-label="Increase quantity">+</button><button class="remove-btn" data-remove="${id}">Remove</button></div></div>`;
+ }).join(''):'<span class="muted">Cart is empty.</span>';
+ document.getElementById('cartTotal').textContent=money(total);
+ document.getElementById('place').disabled=!entries.length||placingOrder;
+ document.querySelectorAll('[data-minus]').forEach(b=>b.onclick=()=>{const id=b.dataset.minus;cart[id]=Math.max(0,(cart[id]||0)-1);if(!cart[id])delete cart[id];renderCart();});
+ document.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{const id=b.dataset.plus;cart[id]=(cart[id]||0)+1;renderCart();});
+ document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{delete cart[b.dataset.remove];renderCart();});
+}
+document.getElementById('place').onclick=async()=>{
+ if(placingOrder)return;
+ const payload=Object.entries(cart).filter(([,quantity])=>quantity>0).map(([menu_item_id,quantity])=>({menu_item_id,quantity}));
+ if(!payload.length){msg('Cart is empty.',true);return;}
+ placingOrder=true;const placeBtn=document.getElementById('place');placeBtn.disabled=true;placeBtn.textContent='Placing order…';
+ try{
+   const {data,error}=await client.rpc('place_restaurant_order',{p_restaurant_slug:SLUG,p_table_number:tableNumber,p_customer_name:profile.full_name,p_customer_phone:profile.phone,p_items:payload});
+   if(error)throw error;
+   cart={};renderCart();msg('Order placed: '+data.order_code+' · '+money(data.total));await loadHistory();
+ }catch(e){msg('Order failed: '+e.message,true);}
+ finally{placingOrder=false;placeBtn.textContent='Place order';renderCart();}
+};
+async function loadHistory(){const {data:orders,error}=await client.from('orders').select('id,order_code,status,payment_status,total,created_at,served_at,paid_at,table_id').eq('customer_id',profile.id).order('created_at',{ascending:false});if(error){document.getElementById('history').textContent='Could not load order history: '+error.message;return}const rows=orders||[];let paid=rows.filter(o=>o.payment_status==='paid').reduce((s,o)=>s+Number(o.total),0),due=rows.filter(o=>o.payment_status!=='paid').reduce((s,o)=>s+Number(o.total),0);document.getElementById('visits').textContent=new Set(rows.map(o=>new Date(o.created_at).toDateString())).size;document.getElementById('ordersCount').textContent=rows.length;document.getElementById('spent').textContent=money(paid);document.getElementById('due').textContent=money(due);if(!rows.length){document.getElementById('history').textContent='No orders yet.';return}document.getElementById('history').innerHTML=rows.map(o=>`<div class="order" style="margin-bottom:10px"><div class="row"><b>${esc(o.order_code)}</b><span class="pill">${esc(o.status)}</span></div><div class="muted">${new Date(o.created_at).toLocaleString('en-IN')} · ${money(o.total)}</div><div class="row" style="margin-top:8px"><b>Payment: ${esc(o.payment_status)}</b>${o.status==='served'&&o.payment_status!=='paid'?`<button class="btn gold" data-bill="${o.id}">View bill & pay</button>`:''}</div>${o.status==='new'&&o.payment_status==='unpaid'?`<div class="order-actions"><button class="btn danger" data-cancel-order="${o.id}">Cancel this order</button><small>Only available before Kitchen accepts the order.</small></div>`:''}<div id="bill-${o.id}"></div></div>`).join('');document.querySelectorAll('[data-bill]').forEach(b=>b.onclick=()=>showBill(rows.find(o=>o.id===b.dataset.bill)));document.querySelectorAll('[data-cancel-order]').forEach(b=>b.onclick=()=>cancelCustomerOrder(b.dataset.cancelOrder));}
+async function cancelCustomerOrder(orderId){
+ const ok=confirm('क्या आप यह ऑर्डर कैंसिल करना चाहते हैं? यह तभी संभव है जब Kitchen ने अभी Accept न किया हो।');
+ if(!ok)return;
+ try{
+   const {data,error}=await client.rpc('customer_cancel_order',{p_order_id:orderId});
+   if(error)throw error;
+   msg('Order cancelled successfully.');
+   await loadHistory();
+ }catch(e){msg('Order cancel नहीं हुआ: '+e.message,true);}
+}
+function showBill(o){const box=document.getElementById('bill-'+o.id);const uri=`upi://pay?pa=${encodeURIComponent(UPI)}&pn=${encodeURIComponent(PAYEE)}&am=${Number(o.total).toFixed(2)}&cu=INR&tn=${encodeURIComponent('Sagar Restaurant '+o.order_code)}`;box.innerHTML=`<div class="card bill"><h3>Sagar Family Restaurant</h3><p>${esc(o.order_code)} · Total payable <b>${money(o.total)}</b></p><div class="qr" id="qr-${o.id}"></div><div class="muted">UPI ID: ${UPI}</div><a class="btn gold" style="display:inline-block;text-decoration:none;margin:10px" href="${uri}">Open UPI App</a><label class="muted">UTR / Transaction reference (optional)</label><input class="field" id="utr-${o.id}" placeholder="Enter UTR if available"><button class="btn" data-report="${o.id}">I have paid · Send for verification</button><p class="muted">Payment is not automatic. Admin will verify the credit in the bank/UPI app.</p></div>`;const qnode=document.getElementById('qr-'+o.id);if(window.QRCode)new QRCode(qnode,{text:uri,width:180,height:180,correctLevel:QRCode.CorrectLevel.M});document.querySelector(`[data-report="${o.id}"]`).onclick=async()=>{try{const {error}=await client.rpc('customer_report_payment',{p_order_id:o.id,p_amount:o.total,p_utr:document.getElementById('utr-'+o.id).value});if(error)throw error;msg('Payment report sent. It will remain pending until Admin verifies it.');await loadHistory();}catch(e){msg('Could not submit payment report: '+e.message,true)}};}
+document.getElementById('waiter').onclick=async()=>{try{const {error}=await client.from('service_requests').insert({restaurant_id:restaurant.id,table_id:table.id,request_type:'waiter',status:'pending'});if(error)throw error;document.getElementById('waiterMsg').textContent='Waiter called for Table '+tableNumber;}catch(e){document.getElementById('waiterMsg').textContent='Request failed: '+e.message}};
+function subscribeOrders(){client.channel('customer-orders-'+profile.id).on('postgres_changes',{event:'*',schema:'public',table:'orders',filter:'customer_id=eq.'+profile.id},()=>loadHistory()).subscribe();}
+boot();
+</script></body></html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Dine | Kitchen Panel</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#101a32;--gold:#e7ad35;--bg:#f4f5f8;--ink:#202535;--muted:#707789;--line:#e5e8ef;--green:#18794e;--red:#a83232}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif}header{background:linear-gradient(120deg,#101a32,#263c64);color:#fff;padding:18px 16px}.wrap{max-width:1180px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:22px;font-weight:900;color:#f6c85d}.sub{font-size:11px;letter-spacing:2px;color:#e8eaf0}.who{font-size:13px;color:#f5e9c9}main{max-width:1180px;margin:22px auto;padding:0 14px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 22px #17233b0b}.login{max-width:420px;margin:7vh auto}.field{width:100%;padding:12px;border:1px solid #d9deea;border-radius:10px;margin:6px 0 14px;font:inherit}.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--navy);color:white;font-weight:800;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.gold{background:var(--gold);color:#251b08}.btn.light{background:#eef1f6;color:#25304a}.btn.green{background:#e5f5ec;color:#14633d}.btn.red{background:#fff0ef;color:#a83232}.notice{padding:12px;border-radius:10px;background:#edf6ff;color:#244d75;margin:12px 0;font-size:13px}.error{background:#fff0ef;color:#a83232}.hide{display:none!important}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#f4f6fa;border:1px solid var(--line);padding:10px 13px;border-radius:12px;font-size:13px}.stat b{font-size:18px;display:block}.orders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.order{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fff}.orderhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.code{font-size:18px;font-weight:900}.table{background:#fff4d8;color:#75500c;padding:7px 10px;border-radius:999px;font-weight:900;font-size:13px}.meta{font-size:12px;color:var(--muted);margin:7px 0 12px}.items{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;margin:9px 0}.item{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:14px}.item b{white-space:nowrap}.total{font-weight:900;display:flex;justify-content:space-between;margin:10px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.status{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.6px;padding:6px 9px;border-radius:99px;background:#eef1f6;color:#35415a}.status.new{background:#fff2d6;color:#80570b}.status.accepted{background:#e7efff;color:#294f9a}.status.preparing{background:#f1eaff;color:#6940a5}.status.ready{background:#e3f6eb;color:#17643d}.status.served{background:#edf0f3;color:#4b5563}.empty{text-align:center;padding:40px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:28px}
+@media(max-width:760px){.orders{grid-template-columns:1fr}.top{align-items:flex-start}.toolbar{align-items:flex-start}.panel{padding:14px}}
+
+/* SMART DINE premium visual layer */
+:root{--sd-shadow:0 14px 40px rgba(16,26,50,.08);--sd-shadow-hover:0 20px 48px rgba(16,26,50,.14)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(circle at 8% 0%,rgba(231,173,53,.08),transparent 26%),linear-gradient(180deg,#f8f9fc 0%,#f2f4f8 100%);letter-spacing:.005em}
+header{position:relative;overflow:hidden;background:linear-gradient(115deg,#0b1429 0%,#17294c 55%,#263e69 100%);box-shadow:0 10px 34px rgba(9,18,38,.18)}
+header:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(246,200,93,.14);border-radius:50%;right:-120px;top:-220px;box-shadow:0 0 0 35px rgba(246,200,93,.035),0 0 0 75px rgba(246,200,93,.025);pointer-events:none}
+.brand{letter-spacing:.02em;text-shadow:0 2px 16px rgba(246,200,93,.15)}
+main{animation:sd-rise .65s cubic-bezier(.2,.75,.25,1) both}
+.card,.panel,.stat,.order,.item,.profile-box{border-radius:18px!important;box-shadow:var(--sd-shadow);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.card:hover,.panel:hover,.stat:hover,.order:hover{box-shadow:var(--sd-shadow-hover);border-color:rgba(231,173,53,.34)}
+.btn,button,.tab,.tabs button{transition:transform .16s ease,box-shadow .2s ease,background .2s ease,filter .2s ease}
+.btn:hover,button:hover{transform:translateY(-1px);filter:brightness(1.025);box-shadow:0 7px 18px rgba(16,26,50,.12)}
+.btn:active,button:active{transform:translateY(0) scale(.985)}
+.btn.gold,.btn.gold:hover{background:linear-gradient(135deg,#f2c65f,#dfa126);box-shadow:0 7px 18px rgba(223,161,38,.18)}
+.field:focus,input:focus,select:focus,textarea:focus{outline:none;border-color:#d8a12f!important;box-shadow:0 0 0 4px rgba(231,173,53,.15)}
+.tabs button.active,.tab.active{box-shadow:0 7px 18px rgba(16,26,50,.18)}
+.pill,.status,.tag{letter-spacing:.03em}
+.tablewrap{border-radius:14px}
+table tr{transition:background .16s ease}table tbody tr:hover{background:#fffaf0}
+.empty{border:1px dashed #d8deea;border-radius:16px;background:rgba(255,255,255,.65)}
+.notice{border-radius:13px}
+@keyframes sd-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sd-glow{0%,100%{box-shadow:0 0 0 rgba(231,173,53,0)}50%{box-shadow:0 0 22px rgba(231,173,53,.16)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:700px){header{padding:16px 14px}main{margin:14px auto}.card,.panel{padding:14px!important}.brand{font-size:21px}}
+
+
+/* SMART DINE RESPONSIVE LAYER — mobile-first across phone, tablet and desktop */
+html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+img,svg,canvas,video{max-width:100%;height:auto}
+button,input,select,textarea{max-width:100%;font:inherit}
+button,.btn,.tab{min-height:42px;touch-action:manipulation}
+input,select,textarea{font-size:16px}
+.wrap,main,header,.panel,.card,.item,.order,.toolbar,.top{min-width:0;max-width:100%}
+.grid,.menu,.orders,.stats{min-width:0}
+.grid>* ,.menu>* ,.orders>* ,.stats>*{min-width:0}
+.tablewrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{min-width:560px}
+pre,code{max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.row,.head,.orderhead,.top{flex-wrap:wrap}
+.field{min-width:0}
+@media(max-width:760px){
+  body{font-size:15px}
+  header{padding:14px 12px!important}
+  main{width:100%;margin:14px auto!important;padding-left:12px!important;padding-right:12px!important}
+  .wrap{width:100%;padding-left:0;padding-right:0}
+  .top{align-items:flex-start;gap:9px}
+  .who{overflow-wrap:anywhere}
+  .brand{font-size:clamp(19px,5vw,23px)!important;line-height:1.2}
+  .sub{font-size:10px;letter-spacing:1.2px}
+  .panel,.card,.order,.item{padding:13px!important;border-radius:15px!important}
+  .toolbar{align-items:stretch;gap:10px}
+  .toolbar>*{max-width:100%}
+  .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  .tabs button,.tab{flex:0 0 auto;white-space:nowrap}
+  .actions{display:flex;flex-wrap:wrap;gap:8px}
+  .actions button,.actions .btn{flex:1 1 135px}
+  .btn{padding:11px 12px;white-space:normal;overflow-wrap:anywhere}
+  .field{padding:12px;margin-bottom:12px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+  .stat{padding:11px!important}
+  .stat b{font-size:clamp(18px,5vw,23px)}
+  .grid,.menu,.orders{grid-template-columns:1fr!important}
+  .hero{grid-template-columns:1fr!important;min-height:auto!important}
+  .hero h2{font-size:clamp(30px,9vw,44px)!important}
+  .login-wrap{width:100%;max-width:440px}
+  .profile-box{width:100%;max-height:90dvh;overflow-y:auto}
+}
+@media(min-width:761px) and (max-width:1100px){
+  main{padding-left:18px;padding-right:18px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid,.menu,.orders{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:380px){
+  main{padding-left:9px!important;padding-right:9px!important}
+  .panel,.card,.order,.item{padding:11px!important}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .highlights span{font-size:12px;padding:8px 10px}
+}
+@media(hover:none){.card:hover,.panel:hover,.stat:hover,.order:hover{transform:none}}
+
+</style></head>
+<body>
+<header><div class="wrap top"><div><div class="brand">SMART DINE</div><div class="sub">SAGAR FAMILY RESTAURANT · KITCHEN</div></div><div class="who" id="who"></div></div></header>
+<main>
+<section id="loginBox" class="panel login"><h2 style="margin:0 0 5px">Kitchen Staff Login</h2><div style="color:var(--muted);font-size:13px;margin-bottom:16px">Use the email and password created by the restaurant admin.</div><label for="email">Email / Staff ID</label><input id="email" class="field" type="email" autocomplete="username" placeholder="smartdrine@gmail.com"><label for="password">Password</label><input id="password" class="field" type="password" autocomplete="current-password" placeholder="Your password"><button id="loginBtn" class="btn" style="width:100%">Login to Kitchen</button><div id="loginMsg" class="notice hide"></div></section>
+<section id="app" class="hide"><div class="toolbar"><div><h1 style="margin:0 0 4px">Kitchen Orders</h1><div style="font-size:13px;color:var(--muted)">Live orders · Update preparation status</div></div><div class="actions"><button id="refresh" class="btn light">↻ Refresh</button><button id="sound" class="btn light">🔔 Sound: On</button><button id="logout" class="btn red">Logout</button></div></div><div class="stats"><div class="stat"><b id="newCount">0</b>New</div><div class="stat"><b id="prepCount">0</b>Preparing</div><div class="stat"><b id="readyCount">0</b>Ready</div></div><div id="appMsg" class="notice">Connecting…</div><div id="orders" class="orders"></div></section>
+</main><footer>SMART DINE · Kitchen Panel · Keep this page open on the kitchen device</footer>
+<script>
+const SUPABASE_URL="https://zcsttqsbafvvjxezeylv.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_uNU_AD2K2cZ8KcE7pd7WoQ_NHim1JlZ";
+const RESTAURANT_SLUG="sagar-family-restaurant";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let restaurantId=null,profile=null,channel=null,orders=[],soundOn=true,audioCtx=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+function msg(t,err=false){$('appMsg').textContent=t;$('appMsg').className='notice'+(err?' error':'')}
+function loginMsg(t,err=false){$('loginMsg').textContent=t;$('loginMsg').className='notice'+(err?' error':'')+' '+(t?'':'hide')}
+function ding(){if(!soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=880;g.gain.setValueAtTime(.001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.16,audioCtx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.35);o.start();o.stop(audioCtx.currentTime+.36)}catch(e){}}
+async function getRestaurant(){const {data,error}=await db.from('restaurants').select('id,name').eq('slug',RESTAURANT_SLUG).single();if(error)throw error;restaurantId=data.id;return data}
+async function verifyProfile(user){const {data,error}=await db.from('staff_profiles').select('full_name,role,restaurant_id,is_active').eq('user_id',user.id).single();if(error)throw new Error('Staff profile not found. Ask Admin to create your Kitchen account.');if(!data.is_active)throw new Error('This staff account is inactive. Contact Admin.');if(data.role!=='kitchen')throw new Error('This account is not a Kitchen account.');if(data.restaurant_id!==restaurantId)throw new Error('This account is assigned to another restaurant.');profile=data;return data}
+async function enter(user){try{const rest=await getRestaurant();await verifyProfile(user);$('loginBox').classList.add('hide');$('app').classList.remove('hide');$('who').textContent=profile.full_name+' · Kitchen';msg('Logged in to '+rest.name);await loadOrders();subscribe();}catch(e){await db.auth.signOut();$('app').classList.add('hide');$('loginBox').classList.remove('hide');loginMsg(e.message,true)}}
+$('loginBtn').onclick=async()=>{loginMsg('');$('loginBtn').disabled=true;$('loginBtn').textContent='Signing in…';try{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await enter(data.user)}catch(e){loginMsg(e.message||'Login failed',true)}finally{$('loginBtn').disabled=false;$('loginBtn').textContent='Login to Kitchen'}};
+$('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});
+async function loadOrders(){msg('Loading orders…');const {data,error}=await db.from('orders').select('id,order_code,customer_name,customer_phone,status,total,created_at,dining_tables(table_number),order_items(item_name,quantity,unit_price,line_total)').eq('restaurant_id',restaurantId).order('created_at',{ascending:false}).limit(100);if(error){msg('Could not load orders: '+error.message,true);return}orders=data||[];render();msg('Live order list updated · '+orders.length+' recent order(s)')}
+function render(){const active=orders.filter(o=>o.status!=='served'&&o.status!=='cancelled');$('newCount').textContent=orders.filter(o=>o.status==='new').length;$('prepCount').textContent=orders.filter(o=>o.status==='preparing').length;$('readyCount').textContent=orders.filter(o=>o.status==='ready').length;if(!active.length){$('orders').innerHTML='<div class="panel empty" style="grid-column:1/-1">No active orders right now.<br>New customer orders will appear here automatically.</div>';return}$('orders').innerHTML=active.map(o=>{const table=o.dining_tables?.table_number||'--';const lines=(o.order_items||[]).map(i=>`<div class="item"><span>${esc(i.item_name)}</span><b>× ${i.quantity}</b></div>`).join('');let next='';if(o.status==='new')next=`<button class="btn gold" data-status="accepted" data-id="${o.id}">Accept Order</button>`;else if(o.status==='accepted')next=`<button class="btn" data-status="preparing" data-id="${o.id}">Start Preparing</button>`;else if(o.status==='preparing')next=`<button class="btn green" data-status="ready" data-id="${o.id}">Mark Ready</button>`;else if(o.status==='ready')next=`<button class="btn light" data-status="served" data-id="${o.id}">Mark Served</button>`;return `<article class="order"><div class="orderhead"><div><div class="code">${esc(o.order_code)}</div><div class="meta">${esc(o.customer_name||'Guest')} ${o.customer_phone?'· '+esc(o.customer_phone):''}</div></div><div class="table">TABLE ${esc(table)}</div></div><span class="status ${esc(o.status)}">${esc(o.status)}</span><div class="items">${lines||'<div class="meta">No item details found</div>'}</div><div class="total"><span>Order Total</span><span>${money(o.total)}</span></div><div class="meta">${new Date(o.created_at).toLocaleString('en-IN')}</div><div class="actions">${next}</div></article>`}).join('');document.querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>updateStatus(b.dataset.id,b.dataset.status,b))}
+async function updateStatus(id,status,btn){btn.disabled=true;const {error}=await db.from('orders').update({status}).eq('id',id);if(error){msg('Status update failed: '+error.message,true);btn.disabled=false;return}msg('Order status updated to '+status);await loadOrders()}
+function subscribe(){if(channel)db.removeChannel(channel);channel=db.channel('kitchen-orders-'+restaurantId).on('postgres_changes',{event:'INSERT',schema:'public',table:'orders',filter:'restaurant_id=eq.'+restaurantId},payload=>{ding();msg('🔔 New order received: '+(payload.new.order_code||''));loadOrders()}).on('postgres_changes',{event:'UPDATE',schema:'public',table:'orders',filter:'restaurant_id=eq.'+restaurantId},()=>loadOrders()).subscribe(s=>{if(s==='SUBSCRIBED')msg('Connected · Waiting for new orders')})}
+$('refresh').onclick=loadOrders;$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent='🔔 Sound: '+(soundOn?'On':'Off');if(soundOn)ding()};$('logout').onclick=async()=>{if(channel)await db.removeChannel(channel);channel=null;await db.auth.signOut();location.replace('./index.html')};
+db.auth.getSession().then(async({data})=>{if(data.session)await enter(data.session.user);else location.replace('./index.html')});
+</script></body></html>

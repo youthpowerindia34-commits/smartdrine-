@@ -1,0 +1,10 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/kitchen", "destination": "/kitchen.html" },
+    { "source": "/staff", "destination": "/waiter.html" },
+    { "source": "/customer", "destination": "/customer.html" }
+  ]
+}
